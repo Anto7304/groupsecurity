@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Password Policy Enforcement System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>University Password Policy Enforcement System</h1>
+        <form id="passwordForm">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Enter new password:</label>
+                <input type="password" id="password" name="password" required>
+                <div class="password-strength">
+                    <div class="strength-bar" id="strength-bar"></div>
+                    <span class="strength-text" id="strength-text">Password Strength</span>
+                </div>
+            </div>
+            <div class="rules">
+                <h3>🔒 Password Requirements:</h3>
+                <ul>
+                    <li><input type="checkbox" id="length" disabled> 📏 At least 8 characters</li>
+                    <li><input type="checkbox" id="uppercase" disabled> 🔠 At least one uppercase letter (A-Z)</li>
+                    <li><input type="checkbox" id="lowercase" disabled> 🔡 At least one lowercase letter (a-z)</li>
+                    <li><input type="checkbox" id="digit" disabled> 🔢 At least one digit (0-9)</li>
+                    <li><input type="checkbox" id="special" disabled> ✨ At least one special character (!@#$%^&* etc.)</li>
+                </ul>
+            </div>
+            <button type="submit">Check Password</button>
+        </form>
+        <div id="result" class="result"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

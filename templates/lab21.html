@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern RSA + AES Encryption UI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='lab21.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero-card">
+            <div class="hero-copy">
+                <span class="eyebrow">Secure Encryption Dashboard</span>
+                <h1>RSA + AES-GCM Encryption Studio</h1>
+                <p>Submit your secret message and see the generated keys, encrypted package, and verification results in one polished interface.</p>
+            </div>
+            <div class="hero-panel">
+                <div class="stat-card">
+                    <span>Modern cryptography</span>
+                    <strong>RSA 2048 + AES-256 GCM</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Safe demo mode</span>
+                    <strong>Client-friendly UI</strong>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-grid">
+            <section class="form-card">
+                <div class="card-header">
+                    <h2>Encrypt your message</h2>
+                    <p>Type a secret message to generate full encryption output instantly.</p>
+                </div>
+                <form id="encryptForm">
+                    <label for="message">Secret Message</label>
+                    <textarea id="message" rows="5" placeholder="Enter your confidential text here..."></textarea>
+                    <div class="actions">
+                        <button type="submit">Encrypt now</button>
+                        <span class="hint">No backend setup required beyond Flask.</span>
+                    </div>
+                </form>
+            </section>
+
+            <section id="resultPanel" class="result-card hidden">
+                <div class="result-header">
+                    <div>
+                        <span class="eyebrow">Encryption Result</span>
+                        <h2>Output summary</h2>
+                    </div>
+                    <button id="resetButton" class="ghost-button">Reset</button>
+                </div>
+                <div class="status-pill" id="statusPill">Encrypting...</div>
+                <div class="output-grid">
+                    <article class="output-block">
+                        <h3>Encrypted Package</h3>
+                        <pre id="encryptedPackage" class="output-code"></pre>
+                        <button class="copy-button" data-target="encryptedPackage">Copy JSON</button>
+                    </article>
+                    <article class="output-block">
+                        <h3>RSA Keys</h3>
+                        <div class="key-block">
+                            <strong>Public Key</strong>
+                            <pre id="publicKey" class="output-code"></pre>
+                        </div>
+                        <div class="key-block">
+                            <strong>Private Key</strong>
+                            <pre id="privateKey" class="output-code"></pre>
+                        </div>
+                        <button class="copy-button" data-target="privateKey">Copy Private Key</button>
+                    </article>
+                    <article class="output-block">
+                        <h3>AES Session Data</h3>
+                        <div class="key-block">
+                            <strong>AES Key (Base64)</strong>
+                            <pre id="aesKey" class="output-code"></pre>
+                        </div>
+                        <div class="key-block">
+                            <strong>Nonce</strong>
+                            <pre id="nonce" class="output-code"></pre>
+                        </div>
+                        <div class="key-block">
+                            <strong>Auth Tag</strong>
+                            <pre id="tag" class="output-code"></pre>
+                        </div>
+                        <button class="copy-button" data-target="aesKey">Copy AES Key</button>
+                    </article>
+                    <article class="output-block full-width">
+                        <h3>Verification</h3>
+                        <pre id="verification" class="output-code"></pre>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='lab21.js') }}"></script>
+</body>
+</html>
